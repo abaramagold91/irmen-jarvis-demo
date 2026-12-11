@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirâmide de metas · Portal IRMEN (proposta)</title>
+<meta name="description" content="Proposta navegável: metas comerciais em cascata da diretoria às gerências, filiais e vendedores, numa pirâmide 3D. Dados fictícios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23B91C2F' d='M0 0H399.36L512 112.64V512H112.64L0 399.36Z'/%3E%3Cpath fill='%23fff' d='M173.43 185.6H200.79V326.4H173.43ZM338.57 279.73V326.4H311.21V285.97L299.15 272.49H255.3V326.4H227.94V185.6H316.24L337.76 207.32V249.97L324.09 263.84ZM255.3 249.97H303.77L310.81 242.93V215.57L303.77 208.53H255.3Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="hud-top">
+    <div class="brand">
+      <svg class="ir" viewBox="0 0 512 512" aria-hidden="true"><path fill="#B91C2F" d="M0 0H399.36L512 112.64V512H112.64L0 399.36Z"/><path fill="#fff" d="M173.43 185.6H200.79V326.4H173.43ZM338.57 279.73V326.4H311.21V285.97L299.15 272.49H255.3V326.4H227.94V185.6H316.24L337.76 207.32V249.97L324.09 263.84ZM255.3 249.97H303.77L310.81 242.93V215.57L303.77 208.53H255.3Z"/></svg>
+      <div>
+        <div class="eb">Comercial · Metas · Anual 2027</div>
+        <h1>Pirâmide de metas</h1>
+      </div>
+    </div>
+    <div class="seg" id="measureSeg" role="group" aria-label="Medida exibida"></div>
+    <div class="sp"></div>
+    <span class="pill arc"><i></i>Proposta · dados fictícios</span>
+    <div class="seg" id="themeSeg" role="group" aria-label="Tema">
+      <button data-t="dark" aria-pressed="true">Dark</button><button data-t="light" aria-pressed="false">Slate</button>
+    </div>
+    <div class="menu">
+      <button class="btn" id="exBtn" aria-haspopup="menu" aria-expanded="false">Exemplo</button>
+      <div class="pop hide" id="exMenu" role="menu">
+        <button role="menuitem" data-ex="example">Restaurar exemplo em andamento</button>
+        <button role="menuitem" data-ex="fill">Completar tudo pela equipe</button>
+        <button role="menuitem" data-ex="top">Só a meta da diretoria</button>
+      </div>
+    </div>
+    <button class="btn" id="undoBtn" disabled title="Desfazer (Ctrl+Z)">Desfazer</button>
+    <button class="btn pri" id="reviewBtn">Revisar e confirmar</button>
+  </header>
+
+  <main class="stage-wrap">
+    <nav class="ladder" id="ladder" aria-label="Escada da cascata"></nav>
+    <div class="stage" id="stage" tabindex="0" role="application" aria-label="Pirâmide de metas. Setas navegam, Enter abre, Esc fecha." aria-describedby="hint">
+      <canvas id="gl"></canvas>
+      <div id="labels" aria-hidden="true"></div>
+      <div id="flat" class="flat hide"></div>
+      <div class="tip hide" id="tip" role="tooltip"></div>
+      <div class="hint" id="hint">Clique numa camada para abrir · arraste para girar · <span class="kbd">Esc</span> remonta</div>
+      <div class="status" id="status"></div>
+    </div>
+    <aside class="panel" id="panel" aria-label="Distribuição" hidden></aside>
+  </main>
+</div>
+
+<div class="scrim hide" id="scrim"></div>
+<div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdTitle"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
