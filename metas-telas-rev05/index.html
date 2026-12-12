@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metas comerciais · Portal IRMEN (proposta rev05)</title>
+<meta name="description" content="Proposta navegável com três jeitos de preencher as metas comerciais em cascata (empresa, diretorias, gerências, filiais e vendedores) por valor, unidades, família e modelo. Dados fictícios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23B91C2F' d='M0 0H399.36L512 112.64V512H112.64L0 399.36Z'/%3E%3Cpath fill='%23fff' d='M173.43 185.6H200.79V326.4H173.43ZM338.57 279.73V326.4H311.21V285.97L299.15 272.49H255.3V326.4H227.94V185.6H316.24L337.76 207.32V249.97L324.09 263.84ZM255.3 249.97H303.77L310.81 242.93V215.57L303.77 208.53H255.3Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gradRB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--jv-brand)"/><stop offset="1" stop-color="var(--jv-arc)"/></linearGradient>
+  <linearGradient id="gradRBh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--jv-brand)"/><stop offset="1" stop-color="var(--jv-arc)"/></linearGradient>
+</defs></svg>
+<div class="app">
+  <header class="hud-top">
+    <div class="brand">
+      <svg class="ir" viewBox="0 0 512 512" aria-hidden="true"><path fill="#B91C2F" d="M0 0H399.36L512 112.64V512H112.64L0 399.36Z"/><path fill="#fff" d="M173.43 185.6H200.79V326.4H173.43ZM338.57 279.73V326.4H311.21V285.97L299.15 272.49H255.3V326.4H227.94V185.6H316.24L337.76 207.32V249.97L324.09 263.84ZM255.3 249.97H303.77L310.81 242.93V215.57L303.77 208.53H255.3Z"/></svg>
+      <div>
+        <div class="eb">Comercial · Metas · Anual 2027</div>
+        <h1>Metas comerciais</h1>
+      </div>
+    </div>
+    <div class="seg optseg" id="optSeg" role="group" aria-label="Opção de tela">
+      <button data-opt="" class="hm" aria-pressed="false" title="Comparar as opções"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="ol">Opções</span></button>
+      <button data-opt="a" aria-pressed="false"><b>A</b><span class="ol">Planilha</span></button>
+      <button data-opt="b" aria-pressed="false"><b>B</b><span class="ol">Assistente</span></button>
+      <button data-opt="c" aria-pressed="false"><b>C</b><span class="ol">Divisor</span></button>
+    </div>
+    <div class="sp"></div>
+    <span class="pill arc"><i></i>Proposta · dados fictícios</span>
+    <div class="seg" id="themeSeg" role="group" aria-label="Tema">
+      <button data-t="dark" aria-pressed="true" title="Tema escuro"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button><button data-t="light" aria-pressed="false" title="Tema claro (Slate)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Slate</button>
+    </div>
+    <div class="menu">
+      <button class="btn" id="exBtn" aria-haspopup="menu" aria-expanded="false">Laboratório</button>
+      <div class="pop hide" id="exMenu" role="menu">
+        <span class="lbl">Metas</span>
+        <button role="menuitem" data-ex="example">Restaurar exemplo em andamento<small>Indaiatuba dividida, São José parcial, Duque de Caxias vazia</small></button>
+        <button role="menuitem" data-ex="top">Só a meta da empresa<small>Para testar a distribuição do zero</small></button>
+        <button role="menuitem" data-ex="clear">Tudo em branco</button>
+        <div class="sep"></div>
+        <span class="lbl">Estrutura (simula o que vem da base)</span>
+        <button role="menuitem" data-ex="g1">1 gerência para as 3 filiais</button>
+        <button role="menuitem" data-ex="g3">1 gerência por filial</button>
+        <button role="menuitem" data-ex="d2">2 diretorias (SP e Rio)</button>
+        <button role="menuitem" data-ex="add">+ vendedor na Filial Indaiatuba</button>
+        <button role="menuitem" data-ex="rem">− vendedor na Filial Indaiatuba</button>
+      </div>
+    </div>
+    <button class="btn" id="undoBtn" disabled title="Desfazer (Ctrl+Z)">Desfazer</button>
+    <button class="btn pri" id="reviewBtn">Revisar e confirmar</button>
+  </header>
+  <nav class="trail" id="trail" aria-label="Cascata: soma de cada nível"></nav>
+  <main id="view"></main>
+</div>
+<div class="scrim hide" id="scrim"></div>
+<div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdTitle"></div>
+<div class="pop fx hide" id="fxMenu" role="menu"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

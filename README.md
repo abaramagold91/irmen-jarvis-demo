@@ -8,6 +8,7 @@ Prévia estática e demonstrativa do protótipo visual **Portal IRMEN Jarvis**.
 - Pirâmide de metas no canteiro, com dia e noite (proposta rev02): <https://abaramagold91.github.io/irmen-jarvis-demo/metas-piramide-rev02/> · [leia-me](metas-piramide-rev02/LEIA-ME.md)
 - Torre de metas, teste visual (proposta rev03): <https://abaramagold91.github.io/irmen-jarvis-demo/metas-torre-rev03/> · [leia-me](metas-torre-rev03/LEIA-ME.md)
 - Torre de metas em maquete, com visão em árvore e máquinas SANY na obra (proposta rev04): <https://abaramagold91.github.io/irmen-jarvis-demo/metas-torre-rev04/> · [leia-me](metas-torre-rev04/LEIA-ME.md)
+- Telas de metas, três opções para comparar: planilha, assistente e divisor visual (proposta rev05): <https://abaramagold91.github.io/irmen-jarvis-demo/metas-telas-rev05/> · [leia-me](metas-telas-rev05/LEIA-ME.md)
 - Todos os dados são fictícios. Não há backend, login, credenciais nem conexão com o sistema oficial.
 - Sem CDN: ECharts 5.5.0 e as fontes (Chakra Petch, IBM Plex Sans, JetBrains Mono) estão em `vendor/`, com as licenças.
 
