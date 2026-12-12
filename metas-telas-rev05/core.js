@@ -5,6 +5,11 @@ export const $ = s => document.querySelector(s), $$ = s => [...document.querySel
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+// transição de tela (View Transitions) com reserva: se o navegador não tiver ou abortar, só atualiza
+export function vt(fn) {
+  if (!document.startViewTransition || RM || document.hidden) { fn(); return false; }
+  try { const t = document.startViewTransition(fn); ['ready', 'finished', 'updateCallbackDone'].forEach(k => t[k] && t[k].catch(() => { })); return true; } catch (e) { fn(); return false; }
+}
 
 /* ================= catálogo (fictício) ================= */
 // Na integração vem do cadastro de equipamentos ativo (todos os modelos cadastrados).

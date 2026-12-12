@@ -172,7 +172,7 @@ export function mount(root, api) {
   /* ---------- cliques ---------- */
   const focusTo = (id, how) => {
     if (id === S.focus) return; const go = () => { S.focus = id; render(true); };
-    if (document.startViewTransition && !RM) document.startViewTransition(go); else { go(); main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
+    if (!C.vt(go)) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
     if (how !== 'nav') scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
   };
   nav.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) focusTo(b.dataset.f, 'nav'); });

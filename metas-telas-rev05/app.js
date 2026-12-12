@@ -108,8 +108,7 @@ async function go(opt, extra) {
     if (location.hash.slice(1) !== opt) history.replaceState(null, '', opt ? '#' + opt : location.pathname + location.search);
     C.save();
   };
-  if (document.startViewTransition && !RM) document.startViewTransition(swap);
-  else { swap(); $('#view').classList.add('enter'); }
+  if (!C.vt(swap)) $('#view').classList.add('enter');
   scrollTo({ top: 0 });
 }
 $('#optSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.opt); });
@@ -117,7 +116,7 @@ addEventListener('hashchange', () => go(location.hash.slice(1)));
 
 /* ================= tema, laboratório, desfazer, revisão ================= */
 function setTheme(t) { C.UI.theme = t; document.documentElement.dataset.theme = t; $$('#themeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t))); C.save(); }
-$('#themeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const apply = () => setTheme(b.dataset.t); if (document.startViewTransition && !RM) document.startViewTransition(apply); else apply(); });
+$('#themeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; C.vt(() => setTheme(b.dataset.t)); });
 function toggleLab(on) { $('#exMenu').classList.toggle('hide', !on); $('#exBtn').setAttribute('aria-expanded', String(on)); if (on) $('#exMenu button').focus(); }
 $('#exBtn').onclick = () => toggleLab($('#exMenu').classList.contains('hide'));
 $('#exMenu').addEventListener('click', e => {
